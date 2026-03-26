@@ -1,4 +1,4 @@
-import { NonFunctionalRequirement } from "../../../types/nonFunctionRequirements";
+import type { NonFunctionalRequirement } from "../../../types/nonFunctionRequirements.js";
 
 export function renderNonFunctionalFeatures(items: NonFunctionalRequirement[]) {
   const renderItem = (item: NonFunctionalRequirement) => {

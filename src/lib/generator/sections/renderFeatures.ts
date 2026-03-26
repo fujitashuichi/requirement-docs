@@ -1,5 +1,4 @@
-import { ApiRequirement, Requirement, RequirementItem } from "../../../types/Requirements";
-
+import type { ApiRequirement, Requirement, RequirementItem } from "../../../types/Requirements.js";
 
 const priorityMap = {
   P0: "最優先",

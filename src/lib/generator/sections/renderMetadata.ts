@@ -1,4 +1,4 @@
-import { Metadata } from "../../../types/metadata";
+import type { Metadata } from "../../../types/metadata.js";
 
 export function renderMetadata(metadata: Metadata) {
   const result =

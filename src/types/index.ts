@@ -1,7 +1,7 @@
-import { Metadata } from "./metadata";
-import { NonFunctionalRequirement } from "./nonFunctionRequirements";
-import { Overview } from "./overviews";
-import { Requirement } from "./Requirements";
+import type { Metadata } from "./metadata.js";
+import type { NonFunctionalRequirement } from "./nonFunctionRequirements.js";
+import type { Overview } from "./overviews.js";
+import type { Requirement } from "./Requirements.js";
 
 
 export interface RequirementsDoc {

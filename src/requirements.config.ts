@@ -1,6 +1,7 @@
-import { RequirementsDoc } from './src/types';
+import type { RequirementsDoc } from "./types/index.js";
 
 export const config: RequirementsDoc = {
+  // 0. メタデータ
   metadata: {
     title: "Type-safe API Client Project",
     version: "1.0.0",
@@ -44,10 +45,5 @@ export const config: RequirementsDoc = {
       category: "Maintenance",
       description: "全ての公開APIにTypeScriptのJSDocによる説明を付与する",
     }
-  ],
-  // 5. 外部インターフェース / API仕様
-  apiSpec: {
-    baseUrl: "https://api.example.com",
-    authStrategy: "Bearer",
-  }
+  ]
 };

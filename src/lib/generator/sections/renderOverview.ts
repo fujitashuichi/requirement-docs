@@ -1,4 +1,4 @@
-import { Overview } from "../../../types/overviews";
+import type { Overview } from "../../../types/overviews.js";
 
 export function renderOverview(overview: Overview) {
   const result =
