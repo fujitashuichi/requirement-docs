@@ -1,0 +1,213 @@
+{
+  "$ref": "#/definitions/RequirementsDoc",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ApiRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "dependOn": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "type": "string"
+        },
+        "requestSchema": {},
+        "responseSchema": {},
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "api",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "endpoint",
+        "id",
+        "method",
+        "priority",
+        "status",
+        "title",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "lastUpdated": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "version",
+        "lastUpdated"
+      ],
+      "type": "object"
+    },
+    "NonFunctionalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "description"
+      ],
+      "type": "object"
+    },
+    "Overview": {
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "targetAudience": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "purpose",
+        "scope",
+        "targetAudience"
+      ],
+      "type": "object"
+    },
+    "Requirement": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RequirementItem"
+        },
+        {
+          "$ref": "#/definitions/ApiRequirement"
+        }
+      ]
+    },
+    "RequirementItem": {
+      "additionalProperties": false,
+      "properties": {
+        "dependOn": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "normal",
+            "api"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "title",
+        "description",
+        "priority",
+        "status"
+      ],
+      "type": "object"
+    },
+    "RequirementsDoc": {
+      "additionalProperties": false,
+      "properties": {
+        "features": {
+          "items": {
+            "$ref": "#/definitions/Requirement"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "#/definitions/Metadata"
+        },
+        "nonFunctionalRequirements": {
+          "items": {
+            "$ref": "#/definitions/NonFunctionalRequirement"
+          },
+          "type": "array"
+        },
+        "overview": {
+          "$ref": "#/definitions/Overview"
+        }
+      },
+      "required": [
+        "overview",
+        "metadata",
+        "features",
+        "nonFunctionalRequirements"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -25,3 +25,8 @@ export const config: RequirementsDoc = {
 ```sh
 > npm run gen
 ```
+
+* ### 3. スキーマをJSON形式で出力する
+```sh
+> npm run gen:schema-json
+```

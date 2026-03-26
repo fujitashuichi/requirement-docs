@@ -1,10 +1,12 @@
 {
   "type": "module",
   "scripts": {
+    "gen:schema-json": "npx ts-json-schema-generator --path ./src/types/index.ts --type RequirementsDoc --out requirements-schema.json",
     "gen": "node --loader ts-node/esm src/index.ts"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "ts-json-schema-generator": "^2.9.0"
   },
   "dependencies": {
     "ts-node": "^10.9.2",
